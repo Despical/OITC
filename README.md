@@ -6,7 +6,7 @@
 
 <h1 align="center">One in the Chamber</h1>
 
-<p align="center"><a href="https://github.com/Despical/OITC">One in the Chamber</a> is a free-for-all archery game where every arrow kills in one hit and every kill earns another shot.</p>
+<p align="center">One in the Chamber is a free-for-all archery game where every arrow kills in one hit and every kill earns another shot.</p>
 
 <p align="center">
   <a href="https://github.com/Despical/OITC/actions/workflows/build.yml"><img src="https://github.com/Despical/OITC/actions/workflows/build.yml/badge.svg" alt="CI"></a>
