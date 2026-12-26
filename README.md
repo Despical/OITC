@@ -1,5 +1,7 @@
 <p align="center">
-  <img src="https://docs.despical.dev/images/one-in-the-chamber/icon.svg" width="128" height="128" alt="One in the Chamber icon">
+  <picture>
+    <img src="./.idea/icon.svg" width="128" height="128" alt="One in the Chamber icon">
+  </picture>
 </p>
 
 <h1 align="center">One in the Chamber</h1>
