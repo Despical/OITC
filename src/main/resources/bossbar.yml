@@ -1,0 +1,43 @@
+# ======================================================== #
+#        One in the Chamber - BossBar Configuration        #
+# ======================================================== #
+#                                                          #
+#  BAR STYLES:                                             #
+#    - PROGRESS   : Solid, undivided bar                   #
+#    - NOTCHED_6  : Divided into 6 segments                #
+#    - NOTCHED_10 : Divided into 10 segments               #
+#    - NOTCHED_12 : Divided into 12 segments               #
+#    - NOTCHED_20 : Divided into 20 segments               #
+#                                                          #
+#  BAR COLORS:                                             #
+#    - PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE       #
+#                                                          #
+# ======================================================== #
+
+# Determines whether the BossBar is enabled.
+# If set to 'false', the bar will not be displayed during any game stage.
+enabled: true
+
+# Supported variables: %players%, %min_players%, %timer%, %formatted_timer%,
+# %leader%, %leader_score%, %target%. Set a title to "" to hide that state.
+states:
+  waiting:
+    title: "<gold><bold>ONE IN THE CHAMBER</bold> <dark_gray>• <white>Waiting for players <aqua>%players%/%min_players%"
+    overlay: PROGRESS
+    color: BLUE
+
+  starting:
+    title: "<white>Starting in <yellow><bold>%timer%s</bold> <dark_gray>• <white>First to <gold>%target% <white>kills"
+    overlay: NOTCHED_10
+    color: YELLOW
+
+  # The bar fills as the top player approaches the target.
+  in-game:
+    title: "<gold>★ <white>%leader% <green>%leader_score%<gray>/<gold>%target% <dark_gray>• <white>%formatted_timer%"
+    overlay: PROGRESS
+    color: GREEN
+
+  ending:
+    title: "<gold><bold>GAME OVER</bold> <dark_gray>• <white>Returning in <aqua>%timer%s"
+    overlay: PROGRESS
+    color: PURPLE

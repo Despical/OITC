@@ -1,0 +1,159 @@
+/*
+ * One in the Chamber - A one-shot archery minigame for Minecraft.
+ * Copyright (C) 2026  Berke Akçen
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+package dev.despical.oitc.command;
+
+import dev.despical.commandframework.annotations.Command;
+import dev.despical.commandframework.annotations.Option;
+import dev.despical.commandframework.debug.Debug;
+import dev.despical.oitc.arena.Arena;
+import dev.despical.oitc.game.Game;
+import dev.despical.oitc.user.User;
+import dev.despical.oitc.utils.Var;
+import net.kyori.adventure.text.Component;
+import org.bukkit.Bukkit;
+
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * @author Despical
+ * <p>
+ * Created at 17.06.2026
+ */
+@Debug
+public final class DebugCommands extends CommandCategory {
+
+    @Option("players")
+    @Command(
+        name = "oitc.debug.join",
+        aliases = "oneinthechamber.debug.join",
+        permission = "oitc.debug.join",
+        usage = "/%label% debug join <arena> [--players=p1,p2,...]",
+        min = 1,
+        max = 3,
+        senderType = Command.SenderType.PLAYER
+    )
+    public void debugJoinCommand(User user, Arguments arguments) {
+        Arena arena = arenaRegistry.getArena(arguments.getFirst());
+
+        if (arena == null) {
+            arguments.sendRawMessage("<#FF5252>✖ <#BDBDBD>Arena <#FFCA28>%arena% <#BDBDBD>does not exist.",
+                Var.of("%arena%", arguments.getFirst()));
+            return;
+        }
+
+        arenaManager.joinAttempt(user, arena);
+
+        List<String> players = arguments.getOption("players");
+        if (players != null) {
+            players.stream()
+                .map(Bukkit::getPlayer)
+                .filter(Objects::nonNull)
+                .map(userManager::getUser)
+                .forEach(player -> arenaManager.joinAttempt(player, arena));
+        }
+    }
+
+    @Command(
+        name = "oitc.debug.timer",
+        aliases = "oneinthechamber.debug.timer",
+        permission = "oitc.debug.timer",
+        usage = "/%label% debug timer [arena] <time>",
+        min = 1,
+        max = 2,
+        senderType = Command.SenderType.PLAYER
+    )
+    public void debugTimerCommand(User user, Arguments arguments) {
+        Arena arena;
+        int index = 0;
+
+        if (arguments.getLength() >= 2) {
+            arena = arenaRegistry.getArena(arguments.getFirst());
+            index = 1;
+        } else {
+            arena = user.getArena();
+        }
+
+        if (arena == null || !arena.isGameNonnull()) {
+            arguments.sendRawMessage("<#FF5252>✖ <#BDBDBD>No active game instance was found for that arena.");
+            return;
+        }
+
+        if (!arguments.isNumeric(index)) {
+            arguments.sendRawMessage("<#FF5252>✖ <#BDBDBD>The timer value must be a <#FFCA28>valid number<#BDBDBD>.");
+            return;
+        }
+
+        Game game = arena.getGame();
+        int time = Math.max(0, arguments.getArgumentAsInt(index));
+        Var[] vars = {
+            Var.of("%previous%", game.getTimer()),
+            Var.of("%current%", time),
+            Var.of("%arena%", arena.getId())
+        };
+        arguments.sendRawMessage("<#00E676>✔ <#BDBDBD>Timer for <#29B6F6>%arena% <#BDBDBD>updated from <#FFCA28>%previous%s <#BDBDBD>to <#00E5FF>%current%s<#BDBDBD>.", vars);
+
+        game.setTimer(time);
+        game.resetTickProgress();
+    }
+
+    @Command(
+        name = "oitc.debug.component",
+        aliases = "oneinthechamber.debug.component",
+        permission = "oitc.debug.component",
+        usage = "/%label% debug component [message] [--path=message.path]",
+        senderType = Command.SenderType.PLAYER
+    )
+    @Option("path")
+    public void debugComponentCommand(Arguments arguments) {
+        List<String> pathOption = arguments.getOption("path");
+        String path = pathOption == null || pathOption.isEmpty() ? null : pathOption.getFirst();
+
+        if (path != null && !path.isBlank()) {
+            List<String> messages = chatManager.getStringList(path);
+            if (!messages.isEmpty()) {
+                messages.stream()
+                    .map(chatManager::parseMessage)
+                    .forEach(arguments::sendMessage);
+                return;
+            }
+
+            arguments.sendConfiguredMessage(path);
+            return;
+        }
+
+        if (arguments.isArgumentsEmpty()) {
+            arguments.sendRawMessage("<#FF5252>✖ <#BDBDBD>Provide a MiniMessage string or use <#FFCA28>--path=<message.path><#BDBDBD>.");
+            return;
+        }
+
+        Component component = chatManager.parseMessage(arguments.concatArguments());
+        arguments.sendMessage(component);
+    }
+
+    @Command(
+        name = "oitc.debug.dump",
+        aliases = "oneinthechamber.debug.dump",
+        permission = "oitc.debug.dump",
+        usage = "/%label% debug dump"
+    )
+    public void debugDumpTimingsCommand(Arguments arguments) {
+        plugin.getEventManager().sendTimingsReport(arguments.getSender());
+    }
+}

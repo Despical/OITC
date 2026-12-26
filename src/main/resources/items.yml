@@ -1,72 +1,36 @@
 items:
-  leave-item:
-    name: "&c&lReturn to Lobby &7(Right Click)"
-    # Custom-modeled items by the Oraxen plugin are supported.
-    # To use them, simply replace the material with oraxen:item_id_here.
-    material: RED_BED
-    slot: 8
+  # Reserve slot 7 for ammunition during a round.
+  sword:
+    name: "<#FFCA28><bold>Last Resort"
+    material: WOODEN_SWORD
+    slot: 0
     lore:
-      - "&7Right-click to leave to the lobby!"
-    # Actions attribute can also be added to other lobby and spectator items.
-    # By default, items will be triggered for all actions. (PHYSICAL is not allowed)
-    actions:
-      - "RIGHT_CLICK_BLOCK"
-      - "RIGHT_CLICK_AIR"
-      - "LEFT_CLICK_BLOCK"
-      - "LEFT_CLICK_AIR"
-  settings-item:
-    name: "&b&lSpectator Settings &7(Right Click)"
-    material: REPEATER
-    slot: 4
+      - "<#B0BEC5>A sword kill earns another arrow."
+
+  bow:
+    name: "<#00E676><bold>One Shot"
+    material: BOW
+    slot: 1
     lore:
-      - "&7Right-click to change your spectator settings!"
+      - "<#B0BEC5>One hit takes down an opponent."
+
   play-again:
-    name: "&b&lPlay Again &7(Right Click)"
+    name: "<#00E5FF><bold>Play Again"
     material: PAPER
     slot: 7
     lore:
-      - "&7Right-click to play another game!"
-  force-start-item:
-    name: "&c&lForce start the Game &7(Right Click)"
-    material: REDSTONE
-    slot: 4
+      - "<#B0BEC5>Right-click for another round."
+      - "<#B0BEC5>If all other arenas are busy,"
+      - "<#B0BEC5>queue for a rematch here."
+
+  leave-item:
+    name: "<#FF5252><bold>Return to Lobby"
+    material: RED_BED
+    slot: 8
     lore:
-      - "&7Right-click to force start the game!"
-
-kits:
-  # If an arena does not have a kit, the default kit will be given.
-  # Change 'default' to arena id to create custom kits for different arenas.
-  default:
-    # Slot of the item.
-    '0':
-      # Custom-modeled items by the Oraxen plugin are supported.
-      # To use them, simply replace the material with oraxen:item_id_here.
-      material: WOODEN_SWORD
-      name: "&7Sword"
-      lore: []
-    '1':
-      material: BOW
-      lore: []
-      enchantments:
-        - "LUCK:1"
-    '7':
-      material: ARROW
-      name: "&7Arrow"
-      lore: []
-
-  # 'example-kit-1' is the arena id (not map name).
-  example-kit-1:
-    # Slot of the item.
-    '0':
-      material: DIAMOND_SWORD
-      name: "&b&lDiamond Sword"
-      lore: []
-    '1':
-      material: BOW
-      lore: []
-      enchantments:
-        - "LUCK:1"
-    '7':
-      material: ARROW
-      name: "&7Arrow"
-      lore: []
+      - "<#B0BEC5>Right-click to leave the game"
+      - "<#B0BEC5>and return to the hub."
+    returning-lobby:
+      - "<#00E676><bold>Teleporting you to the lobby in 3 seconds..."
+      - "<#00E676><bold>Right-click again to cancel the teleport!"
+    teleport-cancelled: "<#FF5252><bold>Teleport cancelled!"

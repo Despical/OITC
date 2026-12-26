@@ -1,61 +1,86 @@
-# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-#                                                                                                                             #
-#             One in the Chamber Rewards Configuration                                                                        #
-#                                                                                                                             #
-#                    Placeholders list:                                                                                       #
-#                                                                                                                             #
-#             %player%   - Player name.                                                                                       #
-#             %arena%    - Arena identifier.                                                                                  #
-#             %map_name% - Map name of arena.                                                                                 #
-#             %players%  - Number of players in arena.                                                                        #
-#                                                                                                                             #
-#      Commands are executed by default by CONSOLE, use "p:" to perform command by player                                     #
-#   You can use chance to execute command adding "chance(NUMBER):" at the beginning of command                                #
-#                                                                                                                             #
-#   Commands examples:                                                                                                        #
-#    - p:say Hello everyone in %arena%!           # Player will say "Hello everyone in <arena name here>"                     #
-#    - broadcast Game %arena% has ended!          # Will broadcast "Game <arena name here> has ended" message                 #
-#    - chance(1):p:say I was very lucky!          # Player has 1% chance to say "I was very lucky!"                           #
-#    - p:chance(99):spawn                         # Player has 99% chance to teleport to spawn                                #
-#    - chance(50):eco give %player% 10            # Console has 50% chance to give player 10$                                 #
-#                                                                                                                             #
-#   Just add example reward:                                                                                                  #
-#    - script:player.sendMessage("oh, hi %player%");      # It will send "oh, hi <player name>" to player! 100% plain Java!   #
-#    - script:server.broadcastMessage("hello everyone");  # Broadcasts "hello everyone" to whole server                       #
-#    - script:player.getInventory().addItem(new org.bukkit.inventory.ItemStack(org.bukkit.Material.DIRT));                    #
-#         ^ Gives player dirt item (you must always use direct package names for not provided objects)                        #
-#                                                                                                                             #
-#             All object documents that can be used in commands:                                                              #
-#                                                                                                                             #
-#       arena  - OITC arena object (https://github.com/Despical/OITC#documentation)                                           #
-#       player - Player object (API methods https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Player.html)           #
-#       server - Server object (API methods https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Server.html)                  #
-#                                                                                                                             #
-# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+# One in the Chamber • command rewards
+# https://docs.despical.dev/one-in-the-chamber/configuration/rewards/
+# Console commands are the default. Prefix a command with "p:" to run it as the player.
+# Examples are disabled. Enable the individual commands that fit your server.
+enabled: true
 
-Rewards-Enabled: false
+# %player%, %uuid%, %arena%, %players%, %players-left%, %timer%
+# %kills%, %deaths%, %kill-streak%, %victim% (kill events), %placement% (1–3 or 0)
+# %wins%, %games-played%, %win-streak%, %personal-best%, %personal-arena-best%
+# %arena-record%, %threshold% and %reward-amount% (kill bonus)
+game-join:
+  # - 'tell %player% Welcome to %arena%!'
+game-start:
+  # - 'tell %player% Game start!'
+game-quit:
+  # - 'tell %player% Game quit!'
+game-end:
+  # - 'tell %player% You finished with %kills% kills.'
 
-# Rewards must be enabled via config.yml first!
-rewards:
+# Place commands stack with record and milestone rewards.
+first-place:
+  # - 'eco give %player% 50'
+second-place:
+  # - 'eco give %player% 25'
+third-place:
+  # - 'eco give %player% 15'
+participation:
+  # - 'tell %player% Thanks for playing!'
 
-  # Commands performed when game is finished
-  endgame:
-    - p:say %map_name% has ended!
-    - p:say Ooh and there were playing %players% players
+# One payout at round end for complete groups of kills.
+kill-bonus:
+  interval-kills: 5
+  amount-per-interval: 10
+  commands:
+    # - 'eco give %player% %reward-amount%'
 
-  # Commands executed when player kills someone
-  kill:
-    - eco give %player% 2
-    - chance(10):eco give %player% 8
+# Exact round kill totals. Each threshold can trigger once per player per game.
+kill-milestone:
+  thresholds:
+    5:
+      # - 'tell %player% Reached %threshold%!'
+    10:
+      # - 'tell %player% Reached %threshold%!'
+    20:
+      # - 'tell %player% Reached %threshold%!'
 
-  # Commands executed when player dies
-  death:
-    - p:say I died!
+# An arrow kill triggers both player-kill and arrow-kill.
+player-death:
+  # - 'tell %player% Ready for another life?'
+player-kill:
+  # - 'tell %player% You defeated %victim%!'
+arrow-kill:
+  # - 'tell %player% Nice shot!'
+flawless-win:
+  # - 'tell %player% A perfect round!'
+personal-best:
+  # - 'tell %player% Personal best!'
+personal-arena-best:
+  # - 'tell %player% Personal arena best!'
+arena-record:
+  # - 'tell %player% Arena record!'
 
-  # Commands executed when player wins the game
-  win:
-    - p:say I won the game!
-
-  # Commands executed when player loses the game
-  lose:
-    - p:say I lost the game!
+win-streak:
+  thresholds:
+    3:
+      # - 'tell %player% Reached %threshold%!'
+    5:
+      # - 'tell %player% Reached %threshold%!'
+    10:
+      # - 'tell %player% Reached %threshold%!'
+total-wins-milestone:
+  thresholds:
+    10:
+      # - 'tell %player% Reached %threshold%!'
+    50:
+      # - 'tell %player% Reached %threshold%!'
+    100:
+      # - 'tell %player% Reached %threshold%!'
+games-played-milestone:
+  thresholds:
+    10:
+      # - 'tell %player% Reached %threshold%!'
+    50:
+      # - 'tell %player% Reached %threshold%!'
+    100:
+      # - 'tell %player% Reached %threshold%!'

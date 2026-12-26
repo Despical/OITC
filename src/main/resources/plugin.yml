@@ -1,27 +1,126 @@
 name: OITC
-main: me.despical.oitc.Main
 author: Despical
-version: ${project.version}
-api-version: 1.13
+main: dev.despical.oitc.OITC
+version: ${version}
+api-version: '1.21.11'
+prefix: OITC
+description: "One arrow, one hit. Race to the kill target in custom arenas."
+
 softdepend:
   - PlaceholderAPI
   - Multiverse-Core
-  - ProtocolLib
-  - Oraxen
+  - SlimeWorldManager
+  - SlimeWorldPlugin
+  - MultiWorld
+  - My_Worlds
+  - WorldGuard
+  - NoteBlockAPI
 
 permissions:
-  oitc.admin.*:
+  oitc.*:
+    description: Grants access to all One in the Chamber commands and features.
     default: op
     children:
+      oitc.command.help: true
+      oitc.command.start: true
+      oitc.command.tabcompleter: true
       oitc.admin: true
-      oitc.updatenotify: true
-      oitc.admin.create: true
-      oitc.admin.edit: true
+      oitc.arena.*: true
+      oitc.debug: true
+      oitc.sign.break: true
+      oitc.commandblock.bypass: true
+
+  oitc.command.help:
+    description: Allows using the root and help commands to view One in the Chamber command information.
+    default: true
+  oitc.command.start:
+    description: Allows seeing the start command in One in the Chamber tab completions.
+    default: op
+  oitc.command.tabcompleter:
+    description: Allows receiving standard tab completions for One in the Chamber commands.
+    default: true
+
+  oitc.admin:
+    description: Grants access to all administrative commands.
+    default: op
+    children:
+      oitc.admin.help: true
+      oitc.admin.kick: true
       oitc.admin.reload: true
-      oitc.admin.delete: true
-      oitc.admin.list: true
+      oitc.admin.start: true
       oitc.admin.stop: true
-      oitc.admin.forcestart: true
-      oitc.admin.addsign: true
-      oitc.admin.sign.create: true
-      oitc.admin.sign.break: true
+      oitc.arena.*: true
+      oitc.sign.break: true
+      oitc.command.start: true
+      oitc.commandblock.bypass: true
+
+  oitc.admin.help:
+    description: Allows viewing the admin help menu.
+    default: op
+  oitc.admin.kick:
+    description: Allows removing a player from an active One in the Chamber arena.
+    default: op
+  oitc.admin.reload:
+    description: Allows reloading the plugin configuration.
+    default: op
+  oitc.admin.start:
+    description: Allows force-starting a One in the Chamber game.
+    default: op
+  oitc.admin.stop:
+    description: Allows force-stopping a One in the Chamber game.
+    default: op
+  oitc.commandblock.bypass:
+    description: Allows using blocked commands while playing.
+    default: op
+
+  oitc.arena.*:
+    description: Grants access to all arena management commands.
+    default: op
+    children:
+      oitc.arena.create: true
+      oitc.arena.delete: true
+      oitc.arena.list: true
+      oitc.arena.edit: true
+
+  oitc.arena.create:
+    description: Allows creating a new arena.
+    default: op
+  oitc.arena.delete:
+    description: Allows deleting an existing arena.
+    default: op
+  oitc.arena.list:
+    description: Allows listing all arenas.
+    default: op
+  oitc.arena.edit:
+    description: Allows editing arena properties.
+    default: op
+
+  oitc.sign.break:
+    description: Allows breaking One in the Chamber arena signs.
+    default: op
+
+  oitc.debug:
+    description: Grants access to all debug commands.
+    default: op
+    children:
+      oitc.debug.join: true
+      oitc.debug.timer: true
+      oitc.debug.component: true
+      oitc.debug.dump: true
+      oitc.debug.tabcompleter: true
+
+  oitc.debug.join:
+    description: Allows force-joining arenas for debug testing.
+    default: op
+  oitc.debug.timer:
+    description: Allows changing an active game's timer for debug testing.
+    default: op
+  oitc.debug.component:
+    description: Allows testing MiniMessage components and configured messages.
+    default: op
+  oitc.debug.dump:
+    description: Allows sending debug timing reports.
+    default: op
+  oitc.debug.tabcompleter:
+    description: Allows receiving debug command tab completions.
+    default: op

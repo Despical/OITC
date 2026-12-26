@@ -1,0 +1,170 @@
+# =============================================================== #
+#               One in the Chamber - Statistics Menu              #
+# =============================================================== #
+
+rows: 6
+title: "<dark_gray>➜ <gradient:#00E676:#2979FF><bold>Statistics</bold></gradient>"
+
+items:
+  background_fill:
+    slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]
+    decoration-only: true
+    material: GRAY_STAINED_GLASS_PANE
+    amount: 1
+
+  decoration_borders:
+    slots: [10, 11, 12, 14, 15, 16]
+    decoration-only: true
+    material: RED_STAINED_GLASS_PANE
+    amount: 1
+
+  player_head:
+    slot: 13
+    name: "<#00e5ff><bold>%target%'s Profile"
+    material: PLAYER_HEAD
+    skull: "%target%"
+    lore: []
+
+  view_arenas:
+    slot: 22
+    action: "open_arenas"
+    material: COMPASS
+    name: "<#00E676><bold>🗺 View Arena Records"
+    lore:
+      - "<#B0BEC5>Click to view personal"
+      - "<#B0BEC5>records and leaderboard"
+      - "<#B0BEC5>standings for each arena."
+      - ""
+      - "<#00E676><bold>→ Click to explore"
+
+  games_played:
+    slot: 29
+    name: "<white><bold>▶ Games Played"
+    material: TARGET
+    lore:
+      - "<#B0BEC5>Total One in the Chamber games"
+      - "<#B0BEC5>played by this player."
+      - ""
+      - "<white>● <gray>Count: <white>%games_played%"
+
+  wins:
+    slot: 30
+    name: "<light_purple><bold>★ Wins"
+    material: NETHER_STAR
+    glow: true
+    lore:
+      - "<#B0BEC5>Total games won."
+      - ""
+      - "<white>● <gray>Count: <light_purple>%wins%"
+
+  loses:
+    slot: 31
+    name: "<red><bold>⚡ Losses"
+    material: REDSTONE_BLOCK
+    lore:
+      - "<#B0BEC5>Total games lost."
+      - ""
+      - "<white>● <gray>Count: <red>%loses%"
+
+  win_streak:
+    slot: 32
+    name: "<green><bold>✦ Win Streak"
+    material: EMERALD
+    glow: true
+    lore:
+      - "<#B0BEC5>Current win streak."
+      - ""
+      - "<white>● <gray>Count: <green>%win_streak%"
+
+  longest_win_streak:
+    slot: 33
+    name: "<gold><bold>🔥 Best Win Streak"
+    material: BLAZE_POWDER
+    lore:
+      - "<#B0BEC5>Highest win streak"
+      - "<#B0BEC5>this player has reached."
+      - ""
+      - "<white>● <gray>Count: <gold>%longest_win_streak%"
+
+  kills:
+    slot: 38
+    name: "<#00E676><bold>⚔ Kills"
+    material: IRON_SWORD
+    lore:
+      - "<gray>Total kills <white>%kills%"
+      - "<gray>Arrow kills <white>%arrow_kills%"
+
+  deaths:
+    slot: 39
+    name: "<#FF5252><bold>Deaths"
+    material: SKELETON_SKULL
+    lore:
+      - "<gray>Total deaths <white>%deaths%"
+
+  shots:
+    slot: 41
+    name: "<aqua><bold>Archery"
+    material: ARROW
+    lore:
+      - "<gray>Arrows fired <white>%shots%"
+      - "<gray>Arrow kills <white>%arrow_kills%"
+
+  best_kill_streak:
+    slot: 42
+    name: "<gold><bold>Best Kill Streak"
+    material: GOLDEN_SWORD
+    lore:
+      - "<gray>Kills in one life <white>%best_kill_streak%"
+
+  highest_score:
+    slot: 40
+    name: "<#00E676><bold>★ Highest Score"
+    material: BOW
+    lore:
+      - "<#B0BEC5>Most kills in a round"
+      - "<#B0BEC5>across all games."
+      - ""
+      - "<white>● <gray>Score: <#00E676>%highest_score%"
+
+  back_button:
+    slot: 49
+    action: "back"
+    material: DARK_OAK_DOOR
+    name: "<b><#FF5252>← Go Back"
+    lore:
+      - "<gray>Return to the previous menu"
+
+  previous_page:
+    slot: 45
+    action: "previous_page"
+    material: ARROW
+    name: "<b><#FFCA28>← Previous Page"
+    lore:
+      - "<gray>View previous arenas"
+
+  next_page:
+    slot: 53
+    action: "next_page"
+    material: ARROW
+    name: "<b><#FFCA28>Next Page →"
+    lore:
+      - "<gray>View more arenas"
+
+  arena_template:
+    material: MAP
+    name: "<#29B6F6><bold>✦ %arena%"
+    lore:
+      - "<dark_gray><st>---------------"
+      - " <#B0BEC5>Your Best Score:"
+      - " <#00E676><bold>%best_score%"
+      - ""
+      - " <#FFD700><bold>⭐ Leaderboard Top 3"
+      - "<dark_gray><st>---------------"
+    no-record: "<#FF5252>No record"
+    empty-leaderboard: "<#B0BEC5>No leaderboard entries yet."
+    leaderboard-entry: "<!i>%color%#%rank% <white>%player% <gray>- <#FFCA28>%score%"
+    leaderboard-separator: "<dark_gray><st>-----------------"
+    leaderboard-player-entry: "<#00E676>#%rank% <white>%player% <gray>- <#FFCA28>%score%"
+    color-1: "<#FFD700>"
+    color-2: "<#E0E0E0>"
+    color-3: "<#CD7F32>"

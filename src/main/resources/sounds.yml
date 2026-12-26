@@ -1,0 +1,12 @@
+# One in the Chamber • volume and pitch are independent for each sound.
+sounds:
+  kill:
+    enabled: true
+    sound: ENTITY_ARROW_HIT_PLAYER
+    volume: 0.8
+    pitch: 1.25
+  respawn:
+    enabled: true
+    sound: ENTITY_ENDERMAN_TELEPORT
+    volume: 0.45
+    pitch: 1.4

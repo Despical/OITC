@@ -1,0 +1,100 @@
+plugins {
+    id 'java'
+    id 'com.gradleup.shadow' version '9.6.1'
+}
+
+group = 'dev.despical'
+version = '3.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+configurations {
+    delombok
+}
+
+dependencies {
+    delombok 'org.projectlombok:lombok:1.18.48'
+
+    compileOnly 'io.papermc.paper:paper-api:26.4.1.build.81-alpha'
+    compileOnly 'me.clip:placeholderapi:2.12.3'
+    compileOnly 'com.github.koca2000:NoteBlockAPI:1.7.0'
+    compileOnly 'org.projectlombok:lombok:1.18.48'
+
+    implementation('dev.despical:commons:2.1.2') {
+        exclude group: 'org.slf4j'
+    }
+
+    implementation 'dev.despical:command-framework:1.6.5'
+    implementation 'dev.despical:inventory-framework:2.4.7'
+    implementation 'dev.despical:file-items:1.2.5'
+    implementation 'org.bstats:bstats-bukkit:3.2.1'
+
+    annotationProcessor 'org.projectlombok:lombok:1.18.48'
+
+    testImplementation 'io.papermc.paper:paper-api:26.4.1.build.81-alpha'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.14.5'
+    testImplementation 'org.mockito:mockito-core:5.25.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+
+tasks.processResources {
+    def props = [version: version]
+    inputs.properties props
+
+    filteringCharset = 'UTF-8'
+
+    filesMatching('plugin.yml') {
+        expand props
+    }
+}
+
+tasks.jar {
+    enabled = false
+}
+
+tasks.shadowJar {
+    minimize()
+
+    relocate 'dev.despical.commons', 'dev.despical.oitc.lib.commons'
+    relocate 'dev.despical.commandframework', 'dev.despical.oitc.lib.commandframework'
+    relocate 'dev.despical.inventoryframework', 'dev.despical.oitc.lib.inventoryframework'
+    relocate 'dev.despical.fileitems', 'dev.despical.oitc.lib.fileitems'
+    relocate 'org.bstats', 'dev.despical.oitc.lib.bstats'
+
+    exclude 'META-INF/**'
+    exclude 'fonts/**'
+
+    archiveFileName = "one-in-the-chamber-${version}.jar"
+}
+
+def expandedSources = layout.buildDirectory.dir('generated/delombok')
+
+tasks.register('delombokSources', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    classpath = configurations.delombok
+    mainClass = 'lombok.launch.Main'
+    inputs.files(sourceSets.main.java, sourceSets.main.compileClasspath)
+    outputs.dir(expandedSources)
+    args 'delombok', 'src/main/java', '-d', expandedSources.get().asFile.absolutePath,
+        '--classpath', sourceSets.main.compileClasspath.asPath, '--encoding', 'UTF-8'
+}
+
+tasks.javadoc {
+    dependsOn delombokSources
+    source = fileTree(expandedSources)
+    classpath = sourceSets.main.compileClasspath
+    title = "One in the Chamber ${project.version} API"
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.addBooleanOption('Xdoclint:all,-missing', true)
+}

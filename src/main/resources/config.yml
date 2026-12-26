@@ -1,142 +1,116 @@
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 #                                                             #
 #                      One in the Chamber                     #
-#                          Despical                           #
+#                         by Despical                         #
 #                                                             #
-#            https://www.buymeacoffee.com/despical            #
+#               https://github.com/Despical/OITC              #
+#         https://docs.despical.dev/one-in-the-chamber        #
 #                                                             #
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-# Translate for us: https://github.com/Despical/LocaleStorage#locale-storage
+# Choose the storage method for player data. Supported values are flat or mysql.
+# Restart to switch storage. Switching between flat and MySQL does not transfer records.
+# For the automatic 2.x upgrade, see https://docs.despical.dev/one-in-the-chamber/upgrade/
+database: flat
 
-# Available locales:
-#    default - English
-#    de - Deutsche
-#    tr - Türkçe
-#    ru - Russian
-#    sr - Serbian
-#    zh_TW - Chinese (Taiwan)
-#    zn_HK - Chinese (Hong Kong)
-#    zh_CN - Chinese (China)
-locale: default
+# Maximum number of positions stored for leaderboard placeholders.
+# Increase this value to use positions beyond the default top 10.
+leaderboard-size: 10
 
-Time-Settings:
-  # Default gameplay time is 600 seconds which is 10 minutes.
-  Default-Gameplay-Time: 600
-  # Every 45 seconds a broadcast message will be sent to players
-  # about how many players should arena need to start.
-  Lobby-Waiting-Time: 45
-  # How many seconds should we wait for other players when we reach
-  # minimum player amount in the arena.
-  Lobby-Starting-Time: 16
-  # How many seconds are we going to wait in ending state?
-  # After this amount of time passed we'll send players to lobby.
-  Ending-Time: 6
+arena-settings:
+  # How often arena game logic should tick, in server ticks.
+  # Lower values make games update more often. Higher values reduce update frequency.
+  tick-period: 5
 
-Respawn-Protection:
-  # Should players be invulnerable for a limited time after respawning? (time in seconds)
-  Invulnerable: 0
-  # Should players be invisible for a limited time after respawning? (time in ticks)
-  Invisibility: 0
+combat:
+  # Protection in seconds after a respawn. Attacking ends it immediately.
+  spawn-protection: 2
+  heal-on-kill: false
+  regeneration: false
 
-# Should we create some cool scoreboards?
-Scoreboard-Enabled: true
+arrow-trail:
+  # Each arena also has its own switch under Player Settings.
+  enabled: true
+  # Use a particle without extra data, e.g. END_ROD, CRIT, FLAME or ELECTRIC_SPARK.
+  particle: END_ROD
+  # Number of particles per update and ticks between updates (1 to 10).
+  count: 2
+  interval: 1
 
-# See messages.yml for game bar messages.
-# Should we create a game bar for in-game players?
-Game-Bar-Enabled: true
+time-settings:
+  # The player with the most kills wins when this timer expires.
+  game-time: 600
 
-# Should we hook into bungee cord? (If you want to use arena per server option)
-# You STILL need to use external addon for HUB server game signs
-# One in the Chamber doesn't offer that addon.
-Bungee-Enabled: false
+  # How long, in seconds, a waiting arena can stay idle before sending waiting reminders.
+  waiting-time: 60
 
-# Enable this option when you're using MySQL, otherwise it won't work.
-# Be careful when changing this because there is NO migrator between
-# flat file and MySQL for player stats.
-Database-Enabled: false
+  # How long, in seconds, the pre-game waiting phase can last.
+  # Set to 0 to start as soon as the minimum player count is reached.
+  pre-game-waiting-time: 15
 
-# Enable Inventory Manager for your games? (Very useful feature for MULTI ARENA)
-# This saves inventory of players and restores it after player leaves arena.
-# Saved elements: max health, health, food, experience, full inventory, armor contents, and more.
-Inventory-Manager:
-  Enabled: true
-  # Usable attributes:
-  #  game-mode, hunger, exp, level
-  #  health, max-health, health-scale
-  #  saturation, allow-flight, fire-ticks
-  Do-Not-Restore:
-    - "max-health"
-    - "health-scale"
+  # Countdown length, in seconds, after enough players are available to start.
+  # Set to 0 to skip the countdown when the accelerated start threshold is reached.
+  game-starting-time: 10
 
-# Should in-game chat format be enabled?
-# You can edit the formatting in messages.yml
-Chat-Format-Enabled: true
+  # Countdown length, in seconds, when the arena reaches its maximum player count.
+  # Set to 0 to start as soon as the arena is full.
+  full-game-starting-time: 5
 
-# Should we disable all chat related stuff?
-# It will disable the separated chat.
-Disable-Separate-Chat: false
+  # Duration, in seconds, of the ending phase before players are returned/reset.
+  ending-time: 7
 
-# The delay between hitting players. ONLY EFFECTED in Minecraft 1.9+
-Hit-Cooldown-Delay: 20
+# If enabled, players will see the One in the Chamber scoreboard while playing.
+# This is the global scoreboard switch; arenas can still disable their own scoreboard separately.
+scoreboard-enabled: true
 
-# Basic permissions for game, permissions explained here: https://github.com/Despical/OITC/wiki/Commands-and-permissions#basic-permissions
-Basic-Permissions:
-  # Set this option to true if you don't use any permission managing plugin.
-  Suppress-Permissions: false
-  Full-Games-Permission: "oitc.fullgames"
-  # <arena> represents arena name (NOT MAP NAME!), for example: 'oitc.join.OITC02'
-  # use 'oitc.join.*' to enable access to all arenas
-  Join-Permission: "oitc.join.<arena>"
+# If enabled, player name tags are hidden during games.
+name-tags-hidden: false
 
-# Should we enable short commands such as /start and /leave
-Enable-Short-Commands: true
+# If enabled, the player's experience level can be used as a timer display.
+level-bar-timer: false
 
-# Should /oitc leave command be blocked?
-Disable-Leave-Command: false
+# If enabled, the leave item removes players from the arena instantly.
+instant-leave: false
 
-# Should players get fall damage?
-Disable-Fall-Damage: false
+chat-settings:
+  # Whether the plugin should format arena chat using messages.yml formats.
+  # If false, chat messages use a simple "<player> message" format.
+  enable-formatting: true
 
-# Commands which can be used in game, remove all of them to disable
-Whitelisted-Commands:
-  - me
-  - help
+  # When enabled, arena chat is isolated from the rest of the server.
+  # Players inside arenas only see arena chat, and players outside do not see it.
+  separate-chat: true
 
-# First player to reach this score wins.
-Winning-Score: 25
+  # When enabled, players who are actively in a game cannot send chat messages.
+  disable-chat-in-game: false
 
-# If this option is enabled, players will only be allowed to execute OITC associated commands.
-Block-Commands: true
+  # When enabled, alive players can also see dead/spectator chat messages.
+  dead-chat-visible-to-alive: false
 
-# Should we cancel health regeneration?
-Regen-Enabled: false
+command-settings:
+  # When enabled, players who are in an arena can only use commands listed below.
+  disable-commands-while-playing: true
 
-# Should we change player's level with timer?
-Level-Countdown-Enabled: false
+  # Commands players may still use while playing.
+  # Use command roots such as "msg" to allow all arguments, or subcommands such as "oneinthechamber leave".
+  allowed-commands:
+    - "oneinthechamber leave"
+    - "oitc leave"
+    - "oneinthechamber stats"
+    - "oitc stats"
 
-# Should we allow spectating on bungee mode?
-Disable-Spectating-On-Bungee: false
+# If enabled, the plugin checks for newer releases on startup.
+update-notifier: false
 
-# Should we fire some cool fireworks at location of every player after the game ends?
-Firework-When-Game-Ends: true
+# Enabling debug mode allows administrators to access advanced troubleshooting commands.
+# Keep this disabled on production servers unless you are actively testing or diagnosing an issue.
+debug: false
 
-# Should players' name tags in game be hidden?
-Name-Tags-Hidden: true
+# Event profiling measures how long One in the Chamber event listeners take to execute.
+# Useful for diagnosing lag or slow integrations, but usually not needed during normal gameplay.
+event-profiling:
+  enabled: false
 
-# Should we hide in-game players to other online players?
-Hide-Players: true
-
-# Should we allow players to pick up arrows from ground?
-Enable-Arrow-Pickups: false
-
-# Should we check for updates on plugin start/after admin join?
-Update-Notifier-Enabled: true
-
-# Should players instantly leave the arena using leave item?
-Instant-Leave: false
-
-# Should we heal players when they kill someone?
-Heal-On-Kill: false
-
-# No way! You've reached the end! But... where's the dragon!?
+  # If enabled, every profiled event execution is logged with timing details.
+  # This can spam the console heavily, so only enable it for short debugging sessions.
+  verbose: false

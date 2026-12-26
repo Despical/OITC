@@ -1,0 +1,497 @@
+# =============================================================== #
+#                 One in the Chamber - Setup Menu                 #
+# =============================================================== #
+
+title: "<gradient:#FF5252:#D50000><bold>GAME SETUP</bold></gradient> <dark_gray><bold>></bold></dark_gray> <gold><bold>%arena_id%</bold>"
+
+items:
+  game-locations:
+    name: "<#2196F3><bold>Manage Arena Locations"
+    material: FILLED_MAP
+    lore:
+      - "<#2F2F2F>• <#2196F3>CLICK <#BDBDBD>to open location settings"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Configure spawn points for"
+      - "<#B0BEC5>  lobby, spawn points and exit."
+
+  lobby:
+    name: "<#29B6F6><bold>Set Lobby Location"
+    material: LODESTONE
+    lore:
+      - "<#2F2F2F>• <#2196F3>CLICK <#BDBDBD>to set at <#64B5F6>your pos"
+      - "<#2F2F2F>• <#90CAF9>SHIFT-CLICK <#BDBDBD>to <#BBDEFB>center block"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Players wait here before"
+      - "<#B0BEC5>  the countdown starts."
+    message: "<#29B6F6>Lobby Location <#BDBDBD>has been set successfully."
+
+  spawns:
+    name: "<#00E676><bold>Player Spawns <gray>(%count%)"
+    material: SPECTRAL_ARROW
+    lore:
+      - "<#2F2F2F>• <#2196F3>LEFT CLICK <#BDBDBD>to add your location"
+      - "<#2F2F2F>• <#2196F3>SHIFT + LEFT <#BDBDBD>to center on the block"
+      - "<#2F2F2F>• <#FF5252>RIGHT CLICK <#BDBDBD>to undo the last spawn"
+      - ""
+      - "<#B0BEC5>Set at least two different spawns."
+      - "<#B0BEC5>Face the direction players should look."
+
+  end:
+    name: "<#E040FB><bold>Set End Location"
+    material: END_PORTAL_FRAME
+    lore:
+      - "<#2F2F2F>• <#D500F9>CLICK <#BDBDBD>to set at <#EA80FC>your pos"
+      - "<#2F2F2F>• <#B388FF>SHIFT-CLICK <#BDBDBD>to <#F8BBD0>center block"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>The fallback location used when"
+      - "<#B0BEC5>  players leave or games end."
+    message: "<#E040FB>End Location <#BDBDBD>has been set successfully."
+
+  player-amounts:
+    name: "<#2196F3><bold>Player Amounts & Target"
+    material: GLOWSTONE_DUST
+  min-player-amount:
+    name: "<#B2FF59><bold>Set Minimum Players"
+    material: LIME_DYE
+    lore:
+      - "<#2F2F2F>• <#2196F3>LEFT  <#BDBDBD>click to <#64B5F6>increase <#BDBDBD>(+1)"
+      - "<#2F2F2F>• <#EF5350>RIGHT <#BDBDBD>click to <#E57373>decrease <#BDBDBD>(-1)"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Determines the required player"
+      - "<#B0BEC5>  count to start the countdown."
+
+  max-player-amount:
+    name: "<#FF5252><bold>Set Maximum Players"
+    material: RED_DYE
+    lore:
+      - "<#2F2F2F>• <#2196F3>LEFT  <#BDBDBD>click to <#64B5F6>increase <#BDBDBD>(+1)"
+      - "<#2F2F2F>• <#EF5350>RIGHT <#BDBDBD>click to <#E57373>decrease <#BDBDBD>(-1)"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Limits the total capacity"
+      - "<#B0BEC5>  of players for this arena."
+
+  winning-score:
+    name: "<#FFD54F><bold>Winning Score"
+    material: TARGET
+    lore:
+      - "<#2F2F2F>• <#2196F3>LEFT CLICK <#BDBDBD>to increase"
+      - "<#2F2F2F>• <#2196F3>RIGHT CLICK <#BDBDBD>to decrease"
+      - ""
+      - "<#B0BEC5>First player to this many kills wins."
+
+  arena-sign:
+    name: "<#2196F3><bold>Create Arena Sign"
+    material: OAK_SIGN
+
+  map-name:
+    name: "<#2196F3><bold>Set Map Name"
+    material: NAME_TAG
+    lore:
+      - "<#2F2F2F>• <#2196F3>CLICK <#BDBDBD>to open map name dialog"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Current Name: <#29B6F6>%map_name%"
+      - "<#2F2F2F>• <#B0BEC5>Map Author: <#29B6F6>%map_author%"
+      - "<#2F2F2F>• <#B0BEC5>Map Difficulty: <#29B6F6>%map_difficulty%"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>This name can be used in scoreboards"
+      - "<#B0BEC5>  and other arena displays."
+
+  register-arena:
+    name: "<#00E676><bold>Register the Arena"
+    material: FIREWORK_ROCKET
+    hide-tooltip: true
+    missing-option:
+      - "<#37474F><st>                                                                                 </st>"
+      - "<#FF5252><bold>REGISTRATION FAILED"
+      - ""
+      - "<gray>The arena configuration integrity check has failed."
+      - "<gray>A mandatory configuration value is missing."
+      - ""
+      - "<gray>Missing arena option: <#FFD54F>%option%"
+      - ""
+      - "<#37474F><st>                                                                                 </st>"
+    registered-successfully:
+      - "<#37474F><st>                                                                                 </st>"
+      - "<gradient:#00E676:#1DE9B6><bold>REGISTRATION COMPLETE</gradient>"
+      - ""
+      - "<#CFD8DC>The arena '<#00B0FF>%arena_id%<#CFD8DC>' has been successfully registered."
+      - ""
+      - "<click:run_command:%command%><hover:show_text:'<#69F0AE>Click to join instantly.'><#FFD740><bold><underlined>CLICK HERE TO JOIN & PLAY</underlined></bold></hover></click>"
+      - ""
+      - "<#37474F><st>                                                                                 </st>"
+
+  player-settings:
+    name: "<#2196F3><bold>Configure Player Settings"
+    material: BOOK
+    lore:
+      - "<#2F2F2F>• <#2196F3>CLICK <#BDBDBD>to open player settings"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Configure inventory, effects, and"
+      - "<#B0BEC5>  gamemode when players join."
+
+  arena-record-reset:
+    name: "<#FF5252><bold>Reset Arena Records"
+    material: PLAYER_HEAD
+    lore:
+      - "<#2F2F2F>• <#FF5252>CLICK <#BDBDBD>to open reset confirmation"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Record Holder: <#81D4FA>%record_holder%"
+      - "<#2F2F2F>• <#B0BEC5>Best Score: <#FFD54F>%record_score%"
+      - ""
+      - "<#2F2F2F>• <#EF9A9A>Removes this arena's best score and"
+      - "<#EF9A9A>  stored arena records from every"
+      - "<#EF9A9A>  player"
+
+  confirm-arena-record-reset:
+    name: "<#00E676><bold>Confirm Reset"
+    material: LIME_DYE
+    lore:
+      - "<#2F2F2F>• <#00E676>CLICK <#BDBDBD>to permanently clear this"
+      - "<#BDBDBD>  arena's highest scores."
+
+  cancel-arena-record-reset:
+    name: "<#FF5252><bold>Cancel"
+    material: RED_DYE
+    lore:
+      - "<#2F2F2F>• <#FF5252>CLICK <#BDBDBD>to go back without"
+      - "<#BDBDBD>  changing any records."
+
+  potion-effects-selector:
+    name: "<#9C27B0><bold>Manage Potion Effects"
+    material: DRAGON_BREATH
+    lore:
+      - "<#2F2F2F>• <#9C27B0>CLICK <#BDBDBD>to open effects menu"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Configure potion effects applied"
+      - "<#B0BEC5>  when players join the arena."
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Active Effects: <#9C27B0>%potion_effect_count%"
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+  scoreboard-toggle:
+    name: "<#00BCD4><bold>Arena Scoreboard"
+    material: NAME_TAG
+    lore:
+      - "<#2F2F2F>• <#2196F3>CLICK <#BDBDBD>to toggle setting"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Status: %scoreboard_toggle_status%"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Show the match scoreboard"
+      - "<#B0BEC5>  automatically when a round starts."
+
+  bossbar-toggle:
+    name: "<#FF7043><bold>Game BossBar"
+    material: ORANGE_DYE
+    lore:
+      - "<#2F2F2F>• <#2196F3>CLICK <#BDBDBD>to toggle setting"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Status: %bossbar_toggle_status%"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Show the BossBar for waiting,"
+      - "<#B0BEC5>  starting, in-game and ending."
+      - "<#B0BEC5>  states."
+
+  trails-toggle:
+    name: "<#EF5350><bold>Arrow Trails"
+    material: FIREWORK_STAR
+    lore:
+      - "<#2F2F2F>• <#2196F3>CLICK <#BDBDBD>to toggle setting"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Status: %trails_toggle_status%"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Show a particle trail behind arrows."
+      - "<#B0BEC5>  Customize the effect in config.yml."
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+  spectator-join-toggle:
+    name: "<#7E57C2><bold>Spectator Joining"
+    material: ENDER_EYE
+    lore:
+      - "<#2F2F2F>• <#2196F3>CLICK <#BDBDBD>to toggle setting"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Status: %spectator_join_toggle_status%"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Allow players to join as spectators"
+      - "<#B0BEC5>  after the game has already started."
+
+  potion-effect-item:
+    name: "<#9C27B0>♦ <#76FF03>%effect_name% <#FFFFFF>Lv. <#FFD54F>%effect_level%"
+    material: DRAGON_BREATH
+    lore:
+      - "<#2F2F2F>• <#EF5350>RIGHT-CLICK <#BDBDBD>to <#E57373>remove"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Applied effect for arena players."
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+  add-potion-effect:
+    name: "<#00E676><bold>Add Potion Effect"
+    material: LIME_DYE
+    lore:
+      - "<#2F2F2F>• <#00E676>CLICK <#BDBDBD>to select effect type"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Add a new potion effect to be"
+      - "<#B0BEC5>  applied when players join."
+    available-effects:
+      - "SPEED"
+      - "JUMP_BOOST"
+      - "NIGHT_VISION"
+      - "SLOW_FALLING"
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+  selected-potion-effects:
+    name: "<#FFCA28><bold>Selected Effects"
+    material: ENDER_CHEST
+    lore:
+      - "<#2F2F2F>• <#FFCA28>CLICK <#BDBDBD>to view active effects"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Open a separate page showing"
+      - "<#B0BEC5>  the potion effects currently"
+      - "<#B0BEC5>  added."
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+  potion-effect-speed:
+    name: "<#64B5F6><bold>Speed"
+    material: SUGAR
+    lore:
+      - "<#2F2F2F>• <#00E676>CLICK <#BDBDBD>to choose a level"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Best for open arenas with long sight lines"
+      - "<#B0BEC5>  and momentum-heavy stages."
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+  potion-effect-jump-boost:
+    name: "<#81C784><bold>Jump Boost"
+    material: SLIME_BALL
+    lore:
+      - "<#2F2F2F>• <#00E676>CLICK <#BDBDBD>to choose a level"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Useful for long jumps, vertical"
+      - "<#B0BEC5>  climbs, and bounce sections."
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+  potion-effect-night-vision:
+    name: "<#B39DDB><bold>Night Vision"
+    material: GLOWSTONE_DUST
+    lore:
+      - "<#2F2F2F>• <#00E676>CLICK <#BDBDBD>to choose a level"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Keeps darker caves and neon maps"
+      - "<#B0BEC5>  easy to read for players."
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+  potion-effect-slow-falling:
+    name: "<#E1BEE7><bold>Slow Falling"
+    material: PHANTOM_MEMBRANE
+    lore:
+      - "<#2F2F2F>• <#00E676>CLICK <#BDBDBD>to choose a level"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Great for large drops, glide-like"
+      - "<#B0BEC5>  movement, and recovery maps."
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+  potion-level-1:
+    name: "<#B0BEC5><bold>%effect_name% I"
+    material: IRON_INGOT
+    lore:
+      - "<#2F2F2F>• <#00E676>CLICK <#BDBDBD>to apply Level <#E0E0E0>I"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Adds <#FFFFFF>%effect_name% <#B0BEC5>with a"
+      - "<#B0BEC5>  light bonus for the arena."
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+  potion-level-2:
+    name: "<#FFD54F><bold>%effect_name% II"
+    material: GOLD_INGOT
+    lore:
+      - "<#2F2F2F>• <#00E676>CLICK <#BDBDBD>to apply Level <#FFD54F>II"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Adds <#FFFFFF>%effect_name% <#B0BEC5>with a"
+      - "<#B0BEC5>  stronger boost for the arena."
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+  potion-level-3:
+    name: "<#4DD0E1><bold>%effect_name% III"
+    material: DIAMOND
+    lore:
+      - "<#2F2F2F>• <#00E676>CLICK <#BDBDBD>to apply Level <#4DD0E1>III"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Adds <#FFFFFF>%effect_name% <#B0BEC5>at a"
+      - "<#B0BEC5>  powerful level for advanced maps."
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+  music-settings:
+    name: "<#9C27B0><bold>Configure Arena Music"
+    material: MUSIC_DISC_BLOCKS
+    lore:
+      - "<#2F2F2F>• <#AB47BC>CLICK <#BDBDBD>to open music settings"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Choose separate songs for the lobby,"
+      - "<#B0BEC5>  the round and the end of the game."
+    item-flags:
+      - HIDE_ADDITIONAL_TOOLTIP
+
+  music-lobby-selector:
+    name: "<#42A5F5><bold>Lobby Music"
+    material: MUSIC_DISC_CAT
+    lore:
+      - "<#2F2F2F>• <#AB47BC>CLICK <#BDBDBD>to select a song"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Plays while players wait for the"
+      - "<#B0BEC5>  game to start."
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Currently Selected: <#CE93D8>%selected_song%"
+    item-flags:
+      - HIDE_ADDITIONAL_TOOLTIP
+
+  music-game-selector:
+    name: "<#FFA726><bold>In-Game Music"
+    material: MUSIC_DISC_PIGSTEP
+    lore:
+      - "<#2F2F2F>• <#AB47BC>CLICK <#BDBDBD>to select a song"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Plays while the round is running."
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Currently Selected: <#CE93D8>%selected_song%"
+    item-flags:
+      - HIDE_ADDITIONAL_TOOLTIP
+
+  music-end-selector:
+    name: "<#66BB6A><bold>End-Game Music"
+    material: MUSIC_DISC_13
+    lore:
+      - "<#2F2F2F>• <#AB47BC>CLICK <#BDBDBD>to select a song"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Plays after the round is over while"
+      - "<#B0BEC5>  the placements are shown."
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>Currently Selected: <#CE93D8>%selected_song%"
+    item-flags:
+      - HIDE_ADDITIONAL_TOOLTIP
+
+  music-game-continue-enabled:
+    name: "<#FFA726><bold>Lobby → In-Game"
+    material: LIME_DYE
+    lore:
+      - "<#2F2F2F>• <#2196F3>CLICK <#BDBDBD>to toggle setting"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>If the same song: <#00E676>CONTINUES"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>When both phases use the same song,"
+      - "<#B0BEC5>  it keeps playing without interruption"
+      - "<#B0BEC5>  when the round begins."
+    item-flags:
+      - HIDE_ADDITIONAL_TOOLTIP
+
+  music-game-continue-disabled:
+    name: "<#FFA726><bold>Lobby → In-Game"
+    material: RED_DYE
+    lore:
+      - "<#2F2F2F>• <#2196F3>CLICK <#BDBDBD>to toggle setting"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>If the same song: <#FF5252>RESTARTS"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>When both phases use the same song,"
+      - "<#B0BEC5>  it starts again from the beginning"
+      - "<#B0BEC5>  when the round begins."
+    item-flags:
+      - HIDE_ADDITIONAL_TOOLTIP
+
+  music-end-continue-enabled:
+    name: "<#66BB6A><bold>In-Game → End-Game"
+    material: LIME_DYE
+    lore:
+      - "<#2F2F2F>• <#2196F3>CLICK <#BDBDBD>to toggle setting"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>If the same song: <#00E676>CONTINUES"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>When both phases use the same song,"
+      - "<#B0BEC5>  it keeps playing without interruption"
+      - "<#B0BEC5>  when the round ends."
+    item-flags:
+      - HIDE_ADDITIONAL_TOOLTIP
+
+  music-end-continue-disabled:
+    name: "<#66BB6A><bold>In-Game → End-Game"
+    material: RED_DYE
+    lore:
+      - "<#2F2F2F>• <#2196F3>CLICK <#BDBDBD>to toggle setting"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>If the same song: <#FF5252>RESTARTS"
+      - ""
+      - "<#2F2F2F>• <#B0BEC5>When both phases use the same song,"
+      - "<#B0BEC5>  it starts again from the beginning"
+      - "<#B0BEC5>  when the round ends."
+    item-flags:
+      - HIDE_ADDITIONAL_TOOLTIP
+
+  song-no-selection:
+    name: "<#FF5252>No Song"
+    material: BARRIER
+    lore:
+      - "<#B0BEC5>• <#00E676>LEFT <white>click to select"
+      - ""
+      - "<#B0BEC5>• <#B0BEC5>No music will play during the"
+      - "<#B0BEC5>  %phase% phase."
+    item-flags:
+      - HIDE_ADDITIONAL_TOOLTIP
+
+  song-item:
+    name: "<bold><#FFB300>♪ <#76FF03>%song_name%</bold>"
+    material: MUSIC_DISC_BLOCKS
+    lore:
+      - "<#81C784>• <#64B5F6>LEFT <#FFFFFF>click to select"
+      - "<#81C784>• <#FFB300>RIGHT <#FFFFFF>click to preview"
+      - ""
+      - "<#90CAF9>• <#90CAF9>This song will play during the"
+      - "<#90CAF9>  %phase% phase."
+    item-flags:
+      - HIDE_ADDITIONAL_TOOLTIP
+
+  song-nbs-not-installed:
+    name: "<#FF5252><bold>NoteBlockAPI Not Installed"
+    material: BARRIER
+    lore:
+      - ""
+      - "<#FF9800>⚠ <bold><#FFFFFF>NoteBlockAPI not found!"
+      - ""
+      - "<#90CAF9><bold>To enable music selection:"
+      - "<#81C784>    1. <#B0BEC5>Install <#76FF03>NoteBlockAPI <#B0BEC5>plugin"
+      - "<#81C784>    2. <#B0BEC5>Place <#FFD54F>.nbs <#B0BEC5>files in <#FFD54F>musics/ <#B0BEC5>folder"
+      - "<#81C784>    3. <#B0BEC5>Restart the server"
+      - ""
+      - "<#FFC107><underlined>github.com/xxmicloxx/NoteBlockAPI</underlined>"
+    item-flags:
+      - HIDE_ADDITIONAL_TOOLTIP
+
+  music-border:
+    name: " "
+    material: GRAY_STAINED_GLASS_PANE
+    decoration-only: true
+
+  music-previous-page:
+    name: "<#FFAB00>Previous Page"
+    material: ARROW
+
+  music-next-page:
+    name: "<#FFAB00>Next Page"
+    material: ARROW
+
+  music-go-back:
+    name: "<#FF5252><bold>Return to Music Settings"
+    material: ARROW
+
+  go-back:
+    name: "<#FF5252><bold>Return to Main Menu"
+    material: ARROW

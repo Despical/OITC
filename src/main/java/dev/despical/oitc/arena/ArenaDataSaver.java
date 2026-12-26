@@ -1,0 +1,79 @@
+/*
+ * One in the Chamber - A one-shot archery minigame for Minecraft.
+ * Copyright (C) 2026  Berke Akçen
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+package dev.despical.oitc.arena;
+
+import dev.despical.commons.configuration.ConfigUtils;
+import dev.despical.commons.serializer.LocationSerializer;
+import dev.despical.oitc.OITC;
+import dev.despical.oitc.arena.options.ArenaKeys;
+import dev.despical.oitc.arena.options.ArenaOption;
+import dev.despical.oitc.sign.ArenaSign;
+import lombok.RequiredArgsConstructor;
+import org.bukkit.block.Sign;
+import org.bukkit.configuration.file.FileConfiguration;
+
+import java.util.List;
+import java.util.Set;
+
+/**
+ * @author Despical
+ * <p>
+ * Created at 18.06.2026
+ */
+@RequiredArgsConstructor
+public class ArenaDataSaver {
+
+    private final OITC plugin;
+
+    public void saveAllArenas() {
+        ArenaRegistry arenaRegistry = plugin.getArenaRegistry();
+        Set<Arena> arenas = arenaRegistry.getArenas();
+
+        FileConfiguration config = arenaRegistry.getConfig();
+        for (Arena arena : arenas) {
+            saveArenaData(arena, config);
+        }
+
+        ConfigUtils.saveConfig(plugin, config, "arenas");
+    }
+
+    private void saveArenaData(Arena arena, FileConfiguration config) {
+        String rootPath = arena.getId() + ".";
+
+        for (ArenaOption<?> option : ArenaKeys.getPersistentKeys()) {
+            saveSingleOption(arena, config, rootPath, option);
+        }
+
+        List<String> signLocations = plugin.getSignManager().getSigns(arena)
+            .stream()
+            .map(ArenaSign::sign)
+            .map(Sign::getLocation)
+            .map(LocationSerializer::toString)
+            .toList();
+
+        config.set(rootPath + "signs", signLocations);
+    }
+
+    private <T> void saveSingleOption(Arena arena, FileConfiguration config, String rootPath, ArenaOption<T> option) {
+        T value = arena.getOption(option);
+        Object serializedValue = value == null ? null : option.serialize(value);
+
+        config.set(rootPath + option.getKey(), serializedValue);
+    }
+}
