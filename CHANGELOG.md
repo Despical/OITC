@@ -1,5 +1,15 @@
 # One in the Chamber
 
+## 3.0.1 · 2026-12-26
+
+### Join sign fixes
+
+- Fixed the error when linking or removing a standing or hanging sign. Wall signs still report their facing direction.
+- A cancelled break now keeps the sign linked. Replacing a sign with another block no longer interrupts arena updates or saves.
+- Locations in temporarily unavailable sign worlds stay in `arenas.yml`. Sign layouts are limited to the four visible lines.
+
+[Download 3.0.1](https://github.com/Despical/OITC/releases/tag/v3.0.1). Existing 3.0.0 installations can keep their settings.
+
 ## 3.0.0 · 2026-12-26
 
 **One arrow, one hit.** Every kill earns another shot. Miss and you can fight your way back with the sword. The first to 25 wins by default.
