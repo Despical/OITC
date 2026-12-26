@@ -21,7 +21,8 @@ When possible, include the following details:
   arena configuration, or server configuration.
 
 Please do not include destructive payloads, real user data, private credentials,
-or anything that could damage a running server.
+or anything that could damage a running server. Keep `legacy-2.x/` and
+`mysql.yml` private. They can contain database credentials.
 
 ## Scope
 
@@ -29,7 +30,8 @@ The following areas are considered security-sensitive:
 
 * Command permissions, administrator actions, and bypass permissions.
 * Player data storage, MySQL credentials, and flat-file persistence.
-* Arena configuration, setup tools, signs, holograms, and teleport handling.
+* Arena configuration, setup tools, signs, spectator access, and teleports.
+* Inventory recovery, arena isolation, reward commands, and 2.x data migration.
 * External plugin integrations and placeholder output.
 * Packaged resources, configuration reloads, and server startup behavior.
 
