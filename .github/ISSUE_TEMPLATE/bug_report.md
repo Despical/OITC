@@ -1,29 +1,29 @@
 ---
-name: Bug Report
-about: Help us with issues related One in the Chamber.
-title: "Short description"
+name: Bug report
+about: Report a reproducible issue with One in the Chamber.
+title: ""
 labels: 'bug'
 assignees: 'Despical'
-
 ---
 
-## Description of Issue
-<!-- Please provide as much detail as possible. -->
+## What happened?
 
-## Steps to Reproduce
-1. What do you do...
-2. ...to find this bug?
+<!-- Include the expected outcome and what you observed. -->
 
-## OITC Version
-<!-- Self-explanatory. -->
+## Steps to reproduce
 
-## Server Version
-<!-- Self-explanatory. -->
+1.
+2.
+3.
 
-## Stack Trace/Log Files/Crash Reports
-<!-- Any relevant log files. Drag and drop text files here to upload to GitHub directly, OR upload the complete contents to Pastebin. https://pastebin.com/ -->
+## Environment
 
-<!-- **DO NOT directly copy and paste log contents OR stack trace here on GitHub.** -->
+- OITC version and download source
+- Server software and exact build from `/version`
+- Java version from `java -version` (3.x requires Java 25)
+- Fresh installation or upgrade from a previous version
+- Flat file or MySQL, plus any related plugins and their versions
 
-## Additional Information
-<!-- Here goes any final remarks and everything else that might not fit in the previous sections. -->
+## Logs and screenshots
+
+<!-- Attach the relevant log excerpt as a text file. Remove passwords, database URLs, tokens, IP addresses and personal data. Never attach your entire plugin folder, mysql.yml or a 2.x backup. -->

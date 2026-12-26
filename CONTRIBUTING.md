@@ -1,63 +1,15 @@
-# Contributing
+# Contributing to One in the Chamber
 
-When contributing to this repository, please first discuss the change you wish to make via [issue](https://github.com/Despical/OITC/issues/new),
-or [Discord](https://discord.com/invite/rVkaGmyszE) with the owner of this repository before making a change.
+Please check the [open issues](https://github.com/Despical/OITC/issues) first. Discuss the proposed change with the maintainer in an issue before starting work. Follow our [code of conduct](CODE_OF_CONDUCT.md).
 
-Please note we have a code of conduct, please follow it in all your interactions with the project.
+## Reporting a bug
 
-## Pull Request Process
-If you want to help this project and don't know where to start, check out the [currently opened issues](https://github.com/Despical/OITC/issues)
-before creating any PRs. Because there are people that # Contributing
+Use the bug report template. Give each problem a separate issue and check it against the latest compatible release. Include the exact Paper build, Java version, OITC version and steps to reproduce. Remove credentials and personal information from any logs. See [SECURITY.md](SECURITY.md) for private reports.
 
-When contributing to this repository, please first discuss the change you wish to make via [issue](https://github.com/Despical/OITC/issues/new) with the owner of this repository before making a change.
+## Sending a pull request
 
-Please note we have a code of conduct, please follow it in all your interactions with the project.
-
-## Pull Request Process
-If you want to help this project and don't know where to start, check out the [currently opened issues](https://github.com/Despical/OITC/issues)
-before creating any PRs. Because there are people that could can use your help.
-
-* Ensure you didn't use tabs! Please use spaces for indentation.
-* Respect the code style.
-* Do not increase the version numbers in any examples files and the README.md to the
-  new version that this Pull Request would represent.
-* Create minimal diffs - disable on save actions like reformat source code or organize imports.
-  If you feel the source code should be reformatted create a separate PR for this change.
-
-## Issue Process
-When you submit an issue, there will be shown a template for that. Please do not discard except if you
-aren't reporting a bug, but rather suggesting code improvements, pointing out spelling mistakes etc,
-you can discard the template.
-
-* Ensure your issue is not a duplicate of any other.
-* Please keep the issues section for actual bugs or code problems, not for support.
-* Make sure you're using the latest version, chances are that the problem has already been solved.
-* Don't post your issue in other issues, please keep everything nicely organized and make a separate one.
-
-## Additional Resources
-
-* [General GitHub documentation](https://help.github.com/)
-* [GitHub pull request documentation](https://help.github.com/articles/creating-a-pull-request/)
-  fcan use your help.
-
-* Ensure you didn't use tabs! Please use spaces for indentation.
-* Respect the code style.
-* Do not increase the version numbers in any examples files and the README.md to the
-  new version that this Pull Request would represent.
-* Create minimal diffs - disable on save actions like reformat source code or organize imports.
-  If you feel the source code should be reformatted create a separate PR for this change.
-
-## Issue Process
-When you submit an issue, there will be shown a template for that. Please do not discard except if you
-aren't reporting a bug, but rather suggesting code improvements, pointing out spelling mistakes etc,
-you can discard the template.
-
-* Ensure your issue is not a duplicate of any other.
-* Please keep the issues section for actual bugs or code problems, not for support.
-* Make sure you're using the latest version, chances are that the problem has already been solved.
-* Don't post your issue in other issues, please keep everything nicely organized and make a separate one.
-
-## Additional Resources
-
-* [General GitHub documentation](https://help.github.com/)
-* [GitHub pull request documentation](https://help.github.com/articles/creating-a-pull-request/)
+- Use JDK 25 and the checked-in Gradle wrapper. Run `./gradlew clean build javadoc` or `.\gradlew.bat clean build javadoc` before submitting.
+- Match the existing Java and Javadoc style. Use spaces and keep unrelated formatting and imports unchanged.
+- Add a regression test for a fix. For gameplay changes, mention the Paper build, player count and commands you tried.
+- Update affected messages, default settings and documentation. Leave release numbers to the maintainer.
+- Link the related issue and describe any impact on existing server data or add-ons.
